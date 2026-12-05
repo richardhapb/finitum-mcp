@@ -82,3 +82,7 @@ at a disposable local instance, never production: it creates a user and data.
 ```sh
 python3 scripts/e2e.py http://127.0.0.1:9191 target/debug/finitum-mcp
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).

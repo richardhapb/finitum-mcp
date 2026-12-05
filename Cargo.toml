@@ -3,6 +3,7 @@ name = "finitum-mcp"
 version = "0.1.0"
 edition = "2024"
 description = "MCP server exposing a Finitum instance (transactions, categories, audit log) over an API key"
+license = "MIT"
 
 [[bin]]
 name = "finitum-mcp"
