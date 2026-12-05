@@ -175,3 +175,33 @@ async fn tool_calls_reach_the_api_with_the_key() {
     .await
     .unwrap();
 }
+
+#[test]
+fn refuses_to_start_with_an_ambiguous_read_only_flag_or_no_url() {
+    let run = |envs: &[(&str, &str)]| {
+        let mut command = Command::new(env!("CARGO_BIN_EXE_finitum-mcp"));
+        command
+            .env_clear()
+            .env("FINITUM_API_KEY", KEY)
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::piped());
+        for (k, v) in envs {
+            command.env(k, v);
+        }
+        command.output().unwrap()
+    };
+
+    // A typo must not silently mean "read/write".
+    let typo = run(&[
+        ("FINITUM_URL", "http://127.0.0.1:1/api"),
+        ("FINITUM_READ_ONLY", "y"),
+    ]);
+    assert!(!typo.status.success());
+    assert!(String::from_utf8_lossy(&typo.stderr).contains("FINITUM_READ_ONLY"));
+
+    // No default host: the key only goes where the user points it.
+    let no_url = run(&[]);
+    assert!(!no_url.status.success());
+    assert!(String::from_utf8_lossy(&no_url.stderr).contains("FINITUM_URL"));
+}

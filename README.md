@@ -25,10 +25,10 @@ only if the agent should change data), and copy it. It is shown once.
 
 | Variable | Default | |
 | --- | --- | --- |
-| `FINITUM_URL` | `https://finitum.app/api` | API base URL. Must be `https` unless it is `localhost`. |
+| `FINITUM_URL` | required | API base URL, e.g. `https://finitum.example/api`. Must be `https` unless it is `localhost`; no credentials in it. |
 | `FINITUM_API_KEY` | | The `fin_...` key. |
 | `FINITUM_API_KEY_FILE` | | Path to a file holding the key, so it stays out of agent config files. Used when `FINITUM_API_KEY` is unset. |
-| `FINITUM_READ_ONLY` | `false` | `1` hides and blocks every write tool, whatever the key allows. |
+| `FINITUM_READ_ONLY` | `false` | `true` hides and blocks every write tool, whatever the key allows. Accepts `1/true/yes/on` and `0/false/no/off`; anything else stops the server instead of silently allowing writes. For a hard guarantee, also use a key without the write scope. |
 
 ### Hermes
 
@@ -37,14 +37,15 @@ mcp_servers:
   finitum:
     command: /home/you/.local/bin/finitum-mcp
     env:
-      FINITUM_URL: https://finitum.app/api
+      FINITUM_URL: https://finitum.example/api
       FINITUM_API_KEY_FILE: /home/you/.config/finitum/api-key   # chmod 600
 ```
 
 ### Claude Code / other clients
 
 ```sh
-claude mcp add finitum -e FINITUM_API_KEY_FILE=$HOME/.config/finitum/api-key -- finitum-mcp
+claude mcp add finitum -e FINITUM_URL=https://finitum.example/api \
+  -e FINITUM_API_KEY_FILE=$HOME/.config/finitum/api-key -- finitum-mcp
 ```
 
 ## Tools
